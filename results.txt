@@ -1,0 +1,103 @@
+PS C:\Users\Palvitha\OneDrive\Desktop\deepfake_audio_detection_project(eng&ps)> (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& "c:\Users\Palvitha\OneDrive\Desktop\deepfake_audio_detection_project(eng&ps)\venv\Scripts\Activate.ps1")
+(venv) PS C:\Users\Palvitha\OneDrive\Desktop\deepfake_audio_detection_project(eng&ps)> python feature_extraction.py
+[*] Extracting features from 832 files in real...
+ -> Processed 832/832
+[*] Extracting features from 832 files in fake...
+ -> Processed 832/832
+
+[+] Features dataset saved to C:\Users\Palvitha\OneDrive\Desktop\deepfake_audio_detection_project(eng&ps)\data\processed_features.csv (1664 samples)
+(venv) PS C:\Users\Palvitha\OneDrive\Desktop\deepfake_audio_detection_project(eng&ps)> python train.py
+
+
+
+
+=======================================================
+TEST SET PERFORMANCE 
+=======================================================
+
+[XGBOOST]
+Accuracy: 92.79% | Precision: 94.38% | Recall: 90.96% | F1: 0.9264
+Confusion Matrix:
+ [[158    9]
+  [ 15  151]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+        REAL       0.91      0.95      0.93       167
+        FAKE       0.94      0.91      0.93       166
+
+    accuracy                           0.93       333
+   macro avg       0.93      0.93      0.93       333
+weighted avg       0.93      0.93      0.93       333
+
+
+[CATBOOST]
+Accuracy: 94.59% | Precision: 96.25% | Recall: 92.77% | F1: 0.9448
+Confusion Matrix:
+ [[161    6]
+  [ 12  154]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+        REAL       0.93      0.96      0.95       167
+        FAKE       0.96      0.93      0.94       166
+
+    accuracy                           0.95       333
+   macro avg       0.95      0.95      0.95       333
+weighted avg       0.95      0.95      0.95       333
+
+
+[LIGHTGBM]
+Accuracy: 90.09% | Precision: 91.82% | Recall: 87.95% | F1: 0.8985
+Confusion Matrix:
+ [[154   13]
+  [ 20  146]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+        REAL       0.89      0.92      0.90       167
+        FAKE       0.92      0.88      0.90       166
+
+    accuracy                           0.90       333
+   macro avg       0.90      0.90      0.90       333
+weighted avg       0.90      0.90      0.90       333
+
+
+=======================================================
+[ENSEMBLE]
+Accuracy: 94.89% | Precision: 96.27% | Recall: 93.37% | F1: 0.9480
+[ENSEMBLE ROC-AUC]      : 0.9732
+Confusion Matrix:
+ [[161    6]
+  [ 11  155]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+        REAL       0.94      0.96      0.95       167
+        FAKE       0.96      0.93      0.95       166
+
+    accuracy                           0.95       333
+   macro avg       0.95      0.95      0.95       333
+weighted avg       0.95      0.95      0.95       333
+
+
+[+] Displaying and saving visual confusion matrices and reports...
+[+] Saved visual confusion matrix: C:\Users\Palvitha\OneDrive\Desktop\deepfake_audio_detection_project(eng&ps)\models\xgboost_cm.png
+[+] Saved visual
+
+
+
+[+] All regularized models, scaler, and meta-learner saved successfully.
+(venv) PS C:\Users\Palvitha\OneDrive\Desktop\deepfake_audio_detection_project(eng&ps)> python app.py
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.74:5000
+Press CTRL+C to quit
+
